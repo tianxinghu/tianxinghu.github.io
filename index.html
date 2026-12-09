@@ -336,6 +336,19 @@
     .earlier .entry h3 { font-size: 16px; }
     .badge.muted { background: var(--sage); }
 
+    /* Selected projects: text on the left, a phone screenshot on the right (opens in the figure viewer) */
+    .project-body { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 28px; align-items: start; }
+    .project .org .badge { vertical-align: 1px; }
+    .project-text > p + p, .project-text > p + .label { margin-top: 12px; }
+    .project-sub { display: block; margin: 16px 0 6px; color: var(--ink); }
+    .project-text ul:not(.tags) li b { font-weight: 600; color: var(--ink); }
+    .entry .project-team { margin-top: 10px; font-size: 15px; color: var(--ink-soft); }
+    .entry .project-links { margin-top: 16px; }
+    .project-shot { display: block; padding: 6px; border: 1px solid var(--rule); border-radius: 22px; background: #fff; transition: border-color 0.2s; }
+    .project-shot:hover { border-color: var(--ink-faint); }
+    .project-shot:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .project-shot video { display: block; width: 100%; height: auto; border-radius: 16px; background: #f4f8fb; }
+
     .skills { display: grid; gap: 20px; }
     .skills .row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: baseline; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -392,6 +405,8 @@
       .footer-pair { right: 16px; }
       .footer-pair img { height: 72px; }
       .entry, .pub, .news li, .skills .row { grid-template-columns: 1fr; gap: 6px; }
+      .project-body { grid-template-columns: 1fr; gap: 20px; }
+      .project-shot { width: min(220px, 70%); margin: 0 auto; }
       .vision-head h3 { font-size: 22px; }
       .pillars { gap: 28px; }
       .vision-legend { flex-wrap: wrap; gap: 8px 16px; }
@@ -406,7 +421,7 @@
 
     /* Print: a clean one-page résumé */
     @media print {
-      .pub-fig, .figview, .bar, nav, .profile-photo, .profile hr, .profile-list.links-list, .journey, footer { display: none !important; }
+      .pub-fig, .project-shot, .project-links, .figview, .bar, nav, .profile-photo, .profile hr, .profile-list.links-list, .journey, footer { display: none !important; }
       .layout { display: block; padding: 0; }
       .profile { position: static; padding: 0 0 12pt; background: none; text-align: left; }
       .profile-list { display: flex; gap: 12pt; }
@@ -427,7 +442,7 @@
   <!-- Mirrors the first item under News (filled in by the script at the end of the page;
        the text here is only the fallback when JavaScript is off) -->
   <div class="bar">
-    <span class="bar-date">Nov 2026</span>Our preprint <a href="https://doi.org/10.64898/2026.11.25.769274" target="_blank" rel="noopener"><em>GNEval: A context-specific benchmark for gene network inference with single-cell foundation models</em></a> is now available on <em>bioRxiv</em>.
+    <span class="bar-date">Dec 2026</span>Launched <a href="#projects"><em>Fieldwork</em></a>, a daily catch-up tool for brand-new papers in your field, so you never miss one. <a href="https://d3lhv11tc1lfxe.cloudfront.net/research" target="_blank" rel="noopener">Try it ↗</a>
   </div>
 
   <nav>
@@ -438,6 +453,7 @@
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education</a>
       <a href="#teaching">Teaching</a>
       <a href="#service">Service</a>
@@ -496,6 +512,10 @@
     <section id="news">
       <div class="label"><span>02</span>News</div>
       <ul class="news">
+        <li>
+          <div class="label date">Dec 2026</div>
+          <p>Launched <a href="#projects"><em>Fieldwork</em></a>, a daily catch-up tool for brand-new papers in your field, so you never miss one. <a href="https://d3lhv11tc1lfxe.cloudfront.net/research" target="_blank" rel="noopener">Try it ↗</a></p>
+        </li>
         <li>
           <div class="label date">Nov 2026</div>
           <p>Our preprint <a href="https://doi.org/10.64898/2026.11.25.769274" target="_blank" rel="noopener"><em>GNEval: A context-specific benchmark for gene network inference with single-cell foundation models</em></a> is now available on <em>bioRxiv</em>.</p>
@@ -676,8 +696,36 @@
       </div>
     </section>
 
+    <section id="projects">
+      <div class="label"><span>06</span>Selected Projects</div>
+      <div>
+        <article class="entry project">
+          <div class="label date">Sep — Dec 2026</div>
+          <div class="project-body">
+            <div class="project-text">
+              <h3>Fieldwork: AI-Powered Scientific Paper Recommendation</h3>
+              <div class="org">Emory University · CS 584 team project · Advisor: Prof. Zhaohui S. Qin<span class="badge muted">Completed</span></div>
+              <p>Most paper recommenders wait for citations. Fieldwork matches new preprints to a researcher’s own work the day they are posted, and adapts with every swipe.</p>
+              <div class="label project-sub">My contributions</div>
+              <ul>
+                <li><b>Retrieval:</b> SPECTER2 embeddings and a FAISS index, refreshed by a daily pipeline adding ~3,500 papers a day.</li>
+                <li><b>Ranking:</b> a multi-interest recommendation model that raised offline precision@10 from 0.44 to 0.65.</li>
+                <li><b>Deployment:</b> ONNX Runtime API on serverless AWS Lambda, plus an LLM agent prototype for conversational feedback.</li>
+              </ul>
+              <p class="project-team">Built with teammates Xinjie Lin and Seongmin Oh.</p>
+              <ul class="tags"><li>PyTorch</li><li>SPECTER2</li><li>FAISS</li><li>ONNX Runtime</li><li>FastAPI</li><li>AWS Lambda</li><li>Hugging Face</li></ul>
+              <p class="project-links"><a class="btn" href="https://d3lhv11tc1lfxe.cloudfront.net/research" target="_blank" rel="noopener">Live demo ↗</a></p>
+            </div>
+            <a class="project-shot" href="assets/fieldwork.mp4" target="_blank" rel="noopener" title="Open the demo video">
+              <video src="assets/fieldwork.mp4" poster="assets/fieldwork.webp" width="600" height="1298" muted loop playsinline preload="metadata" aria-label="Fieldwork demo on a phone: search ORCID by name and import your own publications, get a feed that opens on the GNEval preprint and marks papers Interested or Not interested, then browse example researchers in Fields"></video>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="education">
-      <div class="label"><span>06</span>Education</div>
+      <div class="label"><span>07</span>Education</div>
       <div>
         <article class="entry">
           <div class="label date">2026 — Present</div>
@@ -711,7 +759,7 @@
     </section>
 
     <section id="teaching">
-      <div class="label"><span>07</span>Teaching</div>
+      <div class="label"><span>08</span>Teaching</div>
       <div>
         <article class="entry">
           <div class="label date">Sep 2023 — Jan 2026</div>
@@ -730,7 +778,7 @@
     </section>
 
     <section id="service">
-      <div class="label"><span>08</span>Service</div>
+      <div class="label"><span>09</span>Service</div>
       <div>
         <article class="entry">
           <div class="label date">Peer review</div>
@@ -752,7 +800,7 @@
     </section>
 
     <section id="skills">
-      <div class="label"><span>09</span>Skills</div>
+      <div class="label"><span>10</span>Skills</div>
       <div class="skills">
         <div class="row">
           <div class="label">Research</div>
@@ -862,6 +910,7 @@
         ['click-scholar', /scholar\.google\.com/],
         ['click-orcid', /orcid\.org/],
         ['click-gneval', /GNEval-benchmark/],
+        ['click-fieldwork', /cloudfront\.net\/research/],
         ['click-github', /github\.com\/tianxinghu\/?$/],
         ['click-paper', /doi\.org|arxiv\.org|peerj\.com|link\.springer\.com/]
       ];
@@ -894,6 +943,19 @@
       dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
       // Click on the dimmed backdrop closes it
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+  </script>
+  <script>
+    // Project demo video: plays only while on screen, and never for people who prefer reduced motion (they see the poster)
+    (function () {
+      var v = document.querySelector('.project-shot video');
+      if (!v || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+        });
+      }, { threshold: 0.25 }).observe(v);
     })();
   </script>
 </body>
