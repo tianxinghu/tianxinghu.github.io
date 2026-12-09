@@ -241,12 +241,11 @@
       margin-bottom: 20px;
       border: 1px solid var(--rule);
       border-radius: 20px;
-      background: var(--paper);
+      /* Every card: gold at the top fading to white over a fixed height,
+         so long and short cards get the same band and each section start reads clearly */
+      background: linear-gradient(#f8edd5, var(--paper) 240px);
       scroll-margin-top: 76px;
     }
-    /* Research: the light-gold card itself; Education: gold fading to white */
-    #research { background: #fcf7ec; border-color: transparent; }
-    #education { background: linear-gradient(#f8edd5, var(--paper) 70%); border-color: transparent; }
     /* Card title: small caps with a gold number, top left */
     section > .label { color: var(--ink); font-size: 12px; }
     section > .label span { margin-right: 10px; color: var(--accent); }
@@ -425,7 +424,7 @@
       .layout { display: block; padding: 0; }
       .profile { position: static; padding: 0 0 12pt; background: none; text-align: left; }
       .profile-list { display: flex; gap: 12pt; }
-      section, #research, #education { border: 0; border-radius: 0; background: none; padding: 12pt 0; }
+      section { border: 0; border-radius: 0; background: none; padding: 12pt 0; }
       body { background: #fff; font-size: 11pt; }
       h1 { font-size: 28pt; }
       section { gap: 8pt; break-inside: avoid; }
