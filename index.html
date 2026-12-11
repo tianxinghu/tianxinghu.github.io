@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Tianxing Hu | PhD Student, Emory University</title>
   <meta name="description" content="PhD student at Emory University working on machine learning for biological data: single-cell foundation models, representation learning, gene network inference.">
   <link rel="canonical" href="https://tianxinghu.github.io/">
@@ -414,6 +415,61 @@
       .bar { padding: 10px 16px; }
     }
 
+    /* Dark mode (follows the visitor's system setting): a night sky with twinkling stars.
+       The stars are drawn on the #sky canvas by the script at the end of the page. */
+    @media screen and (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0a0c16;
+        --card: rgba(19, 21, 35, 0.78);
+        --ink: #ecebe6;
+        --ink-soft: #a6a8b8;
+        --ink-faint: #6e7088;
+        --rule: rgba(255, 255, 255, 0.09);
+        --apricot: #e6bf6e;
+        --sage: #3a3d4f;
+        --accent: #e3b55f;
+      }
+      html { background: radial-gradient(ellipse 120% 70% at 50% 0%, #161a33 0%, #0a0c16 55%, #07080f 100%) fixed #07080f; }
+      body { background: transparent; }
+      #sky { display: block; }
+      .bar { background: #000; border-bottom: 1px solid var(--rule); }
+      nav { background: color-mix(in srgb, #0a0c16 70%, transparent); }
+      .brand .dot { background: radial-gradient(circle at 35% 35%, #fff6dc, #e3b55f 55%, #8a5d18); box-shadow: 0 0 12px rgba(227, 181, 95, 0.55); }
+      .links a.active { border-bottom-color: var(--accent); }
+
+      .profile {
+        background: radial-gradient(ellipse 130% 55% at 50% 105%, rgba(227, 181, 95, 0.18), transparent 75%), var(--card);
+        border: 1px solid var(--rule);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      .profile hr { border-top-color: rgba(255, 255, 255, 0.18); }
+      .journey .land { stroke: #fff; stroke-opacity: 0.35; }
+      .journey .stops circle, .journey .here, .journey .stops .side { stroke: #15172a; }
+      .journey .stops .side { fill: #15172a; }
+      .journey text { stroke: #15172a; }
+
+      section, #research, #education {
+        background: var(--card);
+        border: 1px solid var(--rule);
+        backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      }
+      /* A faint gold line along each card's top edge marks where a section starts */
+      section { box-shadow: inset 0 1px 0 rgba(227, 181, 95, 0.35); }
+      /* Research and Education: a warmer, lighter card */
+      #research, #education { background: linear-gradient(rgba(227, 181, 95, 0.08), transparent 60%), var(--card); }
+
+      .entry ul, .entry p, .news p, .pub .venue { color: #c9cad4; }
+      .pillar li.project, .vision-legend .k-project { background: rgba(255, 255, 255, 0.04); }
+      .tags li { background: rgba(255, 255, 255, 0.03); }
+      .badge { color: #1a1406; }
+      .badge.muted { color: var(--ink); }
+      .pub-fig { background: #f4f2ec; border-color: transparent; }
+      .project-shot { background: rgba(255, 255, 255, 0.04); }
+      .figview { background: #14162a; }
+      .footer-pair img { filter: invert(0.88); }
+    }
+    #sky { display: none; position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .journey .here-ring { animation: none; opacity: 0; }
@@ -439,6 +495,7 @@
   </style>
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <!-- Mirrors the first item under News (filled in by the script at the end of the page;
        the text here is only the fallback when JavaScript is off) -->
   <div class="bar">
@@ -960,6 +1017,43 @@
           if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
         });
       }, { threshold: 0.25 }).observe(v);
+    })();
+  </script>
+  <script>
+    // Dark mode only: twinkling stars on the fixed #sky canvas behind the page
+    (function () {
+      var dark = matchMedia('(prefers-color-scheme: dark)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+      var c = document.getElementById('sky'), x = c.getContext('2d'), W, H, stars = [], raf = 0;
+      function init() {
+        var d = window.devicePixelRatio || 1;
+        W = innerWidth; H = innerHeight;
+        c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+        stars = [];
+        for (var i = 0, n = Math.round(W * H / 2400); i < n; i++) {
+          var big = Math.random() < 0.08;
+          stars.push({ x: Math.random() * W, y: Math.random() * H, r: big ? 1.3 + Math.random() * 0.8 : 0.35 + Math.random() * 0.75,
+            a: 0.35 + Math.random() * 0.6, s: 0.6 + Math.random() * 1.8, p: Math.random() * 6.3, warm: Math.random() < 0.18 });
+        }
+      }
+      function draw(t) {
+        x.clearRect(0, 0, W, H);
+        stars.forEach(function (s) {
+          var a = still.matches ? s.a : s.a * (0.55 + 0.45 * Math.sin(t / 1000 * s.s + s.p));
+          x.globalAlpha = a; x.fillStyle = s.warm ? '#ffe2a8' : '#f2f4ff';
+          x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+          if (s.r > 1.3) { x.globalAlpha = a * 0.25; x.beginPath(); x.arc(s.x, s.y, s.r * 3, 0, 6.283); x.fill(); }
+        });
+        raf = still.matches ? 0 : requestAnimationFrame(draw);
+      }
+      function update() {
+        cancelAnimationFrame(raf); raf = 0;
+        if (!dark.matches) return;
+        init(); raf = requestAnimationFrame(draw);
+      }
+      addEventListener('resize', update);
+      dark.addEventListener('change', update);
+      still.addEventListener('change', update);
+      update();
     })();
   </script>
 </body>
