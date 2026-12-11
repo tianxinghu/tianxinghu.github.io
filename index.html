@@ -415,6 +415,9 @@
       .bar { padding: 10px 16px; }
     }
 
+    /* Star canvas: hidden unless dark mode below turns it on */
+    #sky { display: none; position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; }
+
     /* Dark mode (follows the visitor's system setting): a night sky with twinkling stars.
        The stars are drawn on the #sky canvas by the script at the end of the page. */
     @media screen and (prefers-color-scheme: dark) {
@@ -468,7 +471,6 @@
       .figview { background: #14162a; }
       .footer-pair img { filter: invert(0.88); }
     }
-    #sky { display: none; position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
