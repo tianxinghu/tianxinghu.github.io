@@ -511,9 +511,9 @@
       <a href="#news">News</a>
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
       <a href="#teaching">Teaching</a>
       <a href="#service">Service</a>
       <a href="#skills">Skills</a>
@@ -712,8 +712,70 @@
       </ol>
     </section>
 
+    <section id="projects">
+      <div class="label"><span>05</span>Selected Projects</div>
+      <div>
+        <article class="entry project">
+          <div class="label date">Sep — Dec 2026</div>
+          <div class="project-body">
+            <div class="project-text">
+              <h3>Fieldwork: AI-Powered Scientific Paper Recommendation</h3>
+              <div class="org">Emory University · CS 584 team project · Advisor: Prof. Zhaohui S. Qin<span class="badge muted">Completed</span></div>
+              <p>Most paper recommenders wait for citations. Fieldwork matches new preprints to a researcher’s own work the day they are posted, and adapts with every swipe.</p>
+              <div class="label project-sub">My contributions</div>
+              <ul>
+                <li><b>Retrieval:</b> SPECTER2 embeddings and a FAISS index, refreshed by a daily pipeline adding ~3,500 papers a day.</li>
+                <li><b>Ranking:</b> a multi-interest recommendation model that raised offline precision@10 from 0.44 to 0.65.</li>
+                <li><b>Deployment:</b> ONNX Runtime API on serverless AWS Lambda, plus an LLM agent prototype for conversational feedback.</li>
+              </ul>
+              <p class="project-team">Built with teammates Xinjie Lin and Seongmin Oh.</p>
+              <ul class="tags"><li>PyTorch</li><li>SPECTER2</li><li>FAISS</li><li>ONNX Runtime</li><li>FastAPI</li><li>AWS Lambda</li><li>Hugging Face</li></ul>
+              <p class="project-links"><a class="btn" href="https://d3lhv11tc1lfxe.cloudfront.net/research" target="_blank" rel="noopener">Live demo ↗</a></p>
+            </div>
+            <a class="project-shot" href="assets/fieldwork.mp4" target="_blank" rel="noopener" title="Open the demo video">
+              <video src="assets/fieldwork.mp4" poster="assets/fieldwork.webp" width="600" height="1298" muted loop playsinline preload="metadata" aria-label="Fieldwork demo on a phone: search ORCID by name and import your own publications, get a feed that opens on the GNEval preprint and marks papers Interested or Not interested, then browse example researchers in Fields"></video>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="label"><span>06</span>Education</div>
+      <div>
+        <article class="entry">
+          <div class="label date">2026 — Present</div>
+          <div>
+            <h3>Ph.D. in Computer Science and Informatics</h3>
+            <div class="org">Emory University · Atlanta, GA</div>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="label date">2023 — 2026</div>
+          <div>
+            <h3>M.S. in Data Science</h3>
+            <div class="org">New Jersey Institute of Technology · Newark, NJ</div>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="label date">2015 — 2019</div>
+          <div>
+            <h3>B.S. in Applied Statistics, minor in Computer Science</h3>
+            <div class="org">Shanghai University of Finance and Economics · Shanghai, China</div>
+          </div>
+        </article>
+        <article class="entry">
+          <div class="label date">2017 — 2018</div>
+          <div>
+            <h3>Exchange Student, Economics</h3>
+            <div class="org">Toulouse School of Economics · Toulouse, France</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="experience">
-      <div class="label"><span>05</span>Experience</div>
+      <div class="label"><span>07</span>Experience</div>
       <div>
         <article class="entry">
           <div class="label date">Sep 2026 — Present</div>
@@ -752,68 +814,6 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <section id="projects">
-      <div class="label"><span>06</span>Selected Projects</div>
-      <div>
-        <article class="entry project">
-          <div class="label date">Sep — Dec 2026</div>
-          <div class="project-body">
-            <div class="project-text">
-              <h3>Fieldwork: AI-Powered Scientific Paper Recommendation</h3>
-              <div class="org">Emory University · CS 584 team project · Advisor: Prof. Zhaohui S. Qin<span class="badge muted">Completed</span></div>
-              <p>Most paper recommenders wait for citations. Fieldwork matches new preprints to a researcher’s own work the day they are posted, and adapts with every swipe.</p>
-              <div class="label project-sub">My contributions</div>
-              <ul>
-                <li><b>Retrieval:</b> SPECTER2 embeddings and a FAISS index, refreshed by a daily pipeline adding ~3,500 papers a day.</li>
-                <li><b>Ranking:</b> a multi-interest recommendation model that raised offline precision@10 from 0.44 to 0.65.</li>
-                <li><b>Deployment:</b> ONNX Runtime API on serverless AWS Lambda, plus an LLM agent prototype for conversational feedback.</li>
-              </ul>
-              <p class="project-team">Built with teammates Xinjie Lin and Seongmin Oh.</p>
-              <ul class="tags"><li>PyTorch</li><li>SPECTER2</li><li>FAISS</li><li>ONNX Runtime</li><li>FastAPI</li><li>AWS Lambda</li><li>Hugging Face</li></ul>
-              <p class="project-links"><a class="btn" href="https://d3lhv11tc1lfxe.cloudfront.net/research" target="_blank" rel="noopener">Live demo ↗</a></p>
-            </div>
-            <a class="project-shot" href="assets/fieldwork.mp4" target="_blank" rel="noopener" title="Open the demo video">
-              <video src="assets/fieldwork.mp4" poster="assets/fieldwork.webp" width="600" height="1298" muted loop playsinline preload="metadata" aria-label="Fieldwork demo on a phone: search ORCID by name and import your own publications, get a feed that opens on the GNEval preprint and marks papers Interested or Not interested, then browse example researchers in Fields"></video>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="education">
-      <div class="label"><span>07</span>Education</div>
-      <div>
-        <article class="entry">
-          <div class="label date">2026 — Present</div>
-          <div>
-            <h3>Ph.D. in Computer Science and Informatics</h3>
-            <div class="org">Emory University · Atlanta, GA</div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="label date">2023 — 2026</div>
-          <div>
-            <h3>M.S. in Data Science</h3>
-            <div class="org">New Jersey Institute of Technology · Newark, NJ</div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="label date">2015 — 2019</div>
-          <div>
-            <h3>B.S. in Applied Statistics, minor in Computer Science</h3>
-            <div class="org">Shanghai University of Finance and Economics · Shanghai, China</div>
-          </div>
-        </article>
-        <article class="entry">
-          <div class="label date">2017 — 2018</div>
-          <div>
-            <h3>Exchange Student, Economics</h3>
-            <div class="org">Toulouse School of Economics · Toulouse, France</div>
-          </div>
-        </article>
       </div>
     </section>
 
